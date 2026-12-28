@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111026">
+  <meta name="description" content="SADRA AI - دستیار هوشمند فارسی">
+  <title>SADRA AI | دستیار هوشمند</title>
+  <style>
+    :root{color-scheme:dark;--bg:#0d0b1c;--panel:#17142b;--panel2:#201b3b;--line:#342e55;--text:#f7f5ff;--muted:#aaa4c7;--accent:#9b7bff;--accent2:#5edbc2}
+    *{box-sizing:border-box}
+    body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 85% 0%,#30235b 0,transparent 36%),linear-gradient(145deg,#0d0b1c,#111027 60%,#17102c);color:var(--text);font-family:Tahoma,Arial,sans-serif}
+    .app{max-width:980px;margin:auto;min-height:100vh;padding:22px 18px;display:flex;flex-direction:column}
+    header{display:flex;align-items:center;justify-content:space-between;border:1px solid var(--line);background:#15122be8;border-radius:20px;padding:14px 18px;box-shadow:0 12px 40px #0003}
+    .brand{display:flex;gap:12px;align-items:center}.logo{width:46px;height:46px;border-radius:15px;display:grid;place-items:center;font-size:23px;font-weight:bold;background:linear-gradient(135deg,#9b7bff,#5edbc2);color:#110e25;box-shadow:0 6px 24px #9b7bff55}
+    h1{font-size:19px;margin:0 0 4px;letter-spacing:.5px}.sub{color:var(--muted);font-size:12px}
+    .status{font-size:12px;color:#c5f8e9;display:flex;align-items:center;gap:7px}.dot{width:8px;height:8px;border-radius:50%;background:var(--accent2);box-shadow:0 0 12px var(--accent2)}
+    main{flex:1;display:flex;flex-direction:column;padding:24px 0 18px}
+    .welcome{text-align:center;margin:auto auto 22px;max-width:620px}.orb{margin:4px auto 16px;width:78px;height:78px;border-radius:26px;display:grid;place-items:center;font-size:34px;background:linear-gradient(135deg,#9b7bff33,#5edbc233);border:1px solid #8270d6}
+    .welcome h2{font-size:25px;margin:0 0 10px}.welcome p{color:var(--muted);line-height:1.9;margin:0}
+    .suggestions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:18px auto 0;width:min(100%,650px)}
+    .suggestion{background:#1b1732;border:1px solid var(--line);border-radius:14px;padding:13px;text-align:right;color:#e5e0ff;font:inherit;cursor:pointer;line-height:1.6;transition:.2s}
+    .suggestion:hover{border-color:var(--accent);transform:translateY(-2px);background:#252044}
+    #chat{display:none;flex-direction:column;gap:13px;padding:6px 0 18px}
+    .msg{max-width:85%;padding:13px 15px;border-radius:17px;line-height:1.9;white-space:pre-wrap;overflow-wrap:anywhere}
+    .user{align-self:flex-start;background:#35275f;border:1px solid #59448e;border-bottom-right-radius:5px}
+    .assistant{align-self:flex-end;background:#1a1830;border:1px solid var(--line);border-bottom-left-radius:5px}
+    .label{font-size:10px;color:#b9addf;margin-bottom:4px}
+    .composer{position:sticky;bottom:10px;background:#17142bf2;border:1px solid var(--line);padding:10px;border-radius:20px;box-shadow:0 12px 42px #0006;backdrop-filter:blur(14px)}
+    form{display:flex;gap:9px;align-items:flex-end}textarea{flex:1;resize:none;min-height:48px;max-height:150px;border:0;outline:0;background:transparent;color:var(--text);font:15px/1.8 Tahoma,Arial;padding:9px 10px}
+    textarea::placeholder{color:#817b9f}.send{border:0;border-radius:14px;background:linear-gradient(135deg,#a58cff,#7658dc);color:white;padding:13px 20px;font:bold 14px Tahoma;cursor:pointer;min-width:88px}.send:disabled{opacity:.55;cursor:wait}
+    .tools{display:flex;justify-content:space-between;align-items:center;margin-top:6px;padding:0 7px;color:var(--muted);font-size:10px}.clear{background:none;border:0;color:#c5b9f0;cursor:pointer;font:11px Tahoma}
+    footer{text-align:center;color:#77718f;font-size:11px;padding:14px 0 4px}
+    @media(max-width:600px){.app{padding:12px}.welcome h2{font-size:22px}.suggestions{grid-template-columns:1fr}.msg{max-width:94%}.send{min-width:68px;padding:13px 12px}}
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header>
+      <div class="brand"><div class="logo">S</div><div><h1>SADRA AI</h1><div class="sub">دستیار هوشمند فارسی</div></div></div>
+      <div class="status"><span class="dot"></span><span id="statusText">آمادهٔ گفت‌وگو</span></div>
+    </header>
+    <main>
+      <section class="welcome" id="welcome">
+        <div class="orb">✦</div>
+        <h2>سلام! چه کاری برات انجام بدم؟</h2>
+        <p>سؤالت رو بنویس تا با کمک هوش مصنوعی بهت پاسخ بدم. می‌تونی دربارهٔ درس، برنامه‌نویسی، ایده‌پردازی و موضوعات مختلف بپرسی.</p>
+        <div class="suggestions">
+          <button class="suggestion" data-prompt="یک ایده خلاقانه برای ساخت اپلیکیشن بهم بده.">💡 یک ایده برای اپلیکیشن بده</button>
+          <button class="suggestion" data-prompt="یک برنامه ساده برای یادگیری برنامه‌نویسی پیشنهاد بده.">💻 از کجا برنامه‌نویسی رو شروع کنم؟</button>
+          <button class="suggestion" data-prompt="مفهوم هوش مصنوعی را ساده و با مثال توضیح بده.">🧠 هوش مصنوعی چطور کار می‌کند؟</button>
+          <button class="suggestion" data-prompt="برای یک ویدیوی گیمینگ آپارات چند ایده جذاب پیشنهاد بده.">🎮 ایده برای ویدیوی گیمینگ</button>
+        </div>
+      </section>
+      <section id="chat" aria-live="polite"></section>
+    </main>
+    <div class="composer">
+      <form id="form">
+        <textarea id="prompt" rows="1" maxlength="6000" placeholder="پیامت رو اینجا بنویس..." aria-label="پیام"></textarea>
+        <button class="send" id="send" type="submit">ارسال ↑</button>
+      </form>
+      <div class="tools"><span>Enter برای ارسال · Shift + Enter برای خط جدید</span><button class="clear" id="clear" type="button">گفت‌وگوی جدید ↺</button></div>
+    </div>
+    <footer>ساخته‌شده با SADRA AI · کلید API فقط روی سرور نگهداری می‌شود.</footer>
+  </div>
+<script>
+(() => {
+  const form = document.getElementById("form");
+  const input = document.getElementById("prompt");
+  const send = document.getElementById("send");
+  const chat = document.getElementById("chat");
+  const welcome = document.getElementById("welcome");
+  const statusText = document.getElementById("statusText");
+  const clear = document.getElementById("clear");
+  let history = [];
+  let busy = false;
+
+  function addMessage(role, text) {
+    const box = document.createElement("div");
+    box.className = "msg " + (role === "user" ? "user" : "assistant");
+    const label = document.createElement("div");
+    label.className = "label";
+    label.textContent = role === "user" ? "شما" : "SADRA AI";
+    const content = document.createElement("div");
+    content.textContent = text;
+    box.append(label, content);
+    chat.appendChild(box);
+    box.scrollIntoView({ behavior: "smooth", block: "end" });
+    return box;
+  }
+
+  async function submitMessage(text) {
+    const value = (text || input.value).trim();
+    if (!value || busy) return;
+    busy = true;
+    welcome.style.display = "none";
+    chat.style.display = "flex";
+    input.value = "";
+    addMessage("user", value);
+    history.push({ role: "user", content: value });
+    const waiting = addMessage("assistant", "در حال فکر کردن…");
+    send.disabled = true;
+    statusText.textContent = "در حال پاسخ‌گویی";
+    try {
+      const response = await fetch("/api/chat", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ messages: history.slice(-16) })
+      });
+      const data = await response.json().catch(() => ({}));
+      waiting.remove();
+      if (!response.ok) throw new Error(data.error || "ارتباط با هوش مصنوعی برقرار نشد.");
+      addMessage("assistant", data.reply);
+      history.push({ role: "assistant", content: data.reply });
+      if (history.length > 20) history = history.slice(-20);
+      statusText.textContent = "آمادهٔ گفت‌وگو";
+    } catch (err) {
+      addMessage("assistant", "⚠️ " + err.message);
+      history.pop();
+      statusText.textContent = "نیاز به بررسی اتصال";
+    } finally {
+      busy = false;
+      send.disabled = false;
+      input.focus();
+    }
+  }
+
+  form.addEventListener("submit", e => {
+    e.preventDefault();
+    submitMessage();
+  });
+  input.addEventListener("keydown", e => {
+    if (e.key === "Enter" && !e.shiftKey) {
+      e.preventDefault();
+      submitMessage();
+    }
+  });
+  document.querySelectorAll(".suggestion").forEach(button => {
+    button.addEventListener("click", () => submitMessage(button.dataset.prompt));
+  });
+  clear.addEventListener("click", () => {
+    history = [];
+    chat.replaceChildren();
+    chat.style.display = "none";
+    welcome.style.display = "block";
+    statusText.textContent = "گفت‌وگوی تازه";
+    input.focus();
+  });
+  fetch("/api/health").then(r => r.json()).then(data => {
+    if (!data.configured) statusText.textContent = "اتصال API هنوز تنظیم نشده";
+  }).catch(() => { statusText.textContent = "سرور در دسترس نیست"; });
+})();
+</script>
+</body>
+</html>
